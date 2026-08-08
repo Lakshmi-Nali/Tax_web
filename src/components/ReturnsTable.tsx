@@ -94,35 +94,35 @@ export function ReturnsTable({
             aria-label="Search returns"
           />
         </label>
-      </div>
-
-      <div className="toolbar" style={{ paddingTop: 10, paddingBottom: 10 }}>
-        <div className="filter-chips" role="group" aria-label="Filter by status">
-          {STATUS_FILTERS.map((status) => (
-            <button
-              key={status}
-              type="button"
-              className={`chip${statusFilter === status ? ' active' : ''}`}
-              onClick={() => onStatusFilterChange(status)}
-            >
-              {STATUS_CHIP_LABELS[status]}
-            </button>
-          ))}
+        <div className="filter-group" role="group" aria-label="Filter by status">
+          <span className="filter-label">Status</span>
+          <div className="segmented">
+            {STATUS_FILTERS.map((status) => (
+              <button
+                key={status}
+                type="button"
+                className={`segment${statusFilter === status ? ' active' : ''}`}
+                onClick={() => onStatusFilterChange(status)}
+              >
+                {STATUS_CHIP_LABELS[status]}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div className="toolbar" style={{ paddingTop: 10, borderBottom: '1px solid var(--border)' }}>
-        <div className="filter-chips" role="group" aria-label="Filter by priority">
-          {PRIORITY_FILTERS.map((priority) => (
-            <button
-              key={priority}
-              type="button"
-              className={`chip${priorityFilter === priority ? ' active' : ''}`}
-              onClick={() => onPriorityFilterChange(priority)}
-            >
-              {priority === 'all' ? 'All priorities' : priority.charAt(0).toUpperCase() + priority.slice(1)}
-            </button>
-          ))}
+        <div className="filter-group" role="group" aria-label="Filter by priority">
+          <span className="filter-label">Priority</span>
+          <div className="segmented">
+            {PRIORITY_FILTERS.map((priority) => (
+              <button
+                key={priority}
+                type="button"
+                className={`segment${priorityFilter === priority ? ' active' : ''}`}
+                onClick={() => onPriorityFilterChange(priority)}
+              >
+                {priority === 'all' ? 'All' : priority.charAt(0).toUpperCase() + priority.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

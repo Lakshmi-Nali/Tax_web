@@ -93,7 +93,7 @@ export default function App() {
       <div className="main-panel">
         <header className="page-header">
           <div className="page-heading">
-            <span className="eyebrow">Hale & North LLP · TY2025</span>
+            <span className="eyebrow">Hale &amp; North LLP · Tax year 2025</span>
             <h1 className="page-title">{copy.title}</h1>
             <p className="page-subtitle">{copy.subtitle}</p>
           </div>
